@@ -1,0 +1,137 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VolleyPro Registration</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #101b40, #5140a5);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 400px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px #0005;
+}
+
+h1 {
+    text-align: center;
+    color: #342477;
+    font-size: 32px;
+}
+
+h3 {
+    text-align: center;
+    margin: 12px 0 25px;
+    color: #555;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #342477;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5140a5;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    color: green;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>VOLLEYPRO 🏐</h1>
+<h3>Player Registration</h3>
+
+<form id="registerForm">
+
+<input type="text" id="name" placeholder="Full Name" required>
+
+<input type="email" id="email" placeholder="Email Address" required>
+
+<input type="password" id="password" placeholder="Password" required>
+
+<select id="position" required>
+<option value="">Select Position</option>
+<option>Setter</option>
+<option>Libero</option>
+<option>Outside Hitter</option>
+<option>Middle Blocker</option>
+<option>Opposite Hitter</option>
+</select>
+
+<input type="number" id="jersey" placeholder="Jersey Number" min="1" required>
+
+<input type="number" id="age" placeholder="Age" min="1" required>
+
+<button type="submit">Register Now</button>
+
+</form>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const player = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        position: document.getElementById("position").value,
+        jersey: document.getElementById("jersey").value,
+        age: document.getElementById("age").value
+    };
+
+    console.log(player);
+
+    document.getElementById("message").innerText =
+        "Registration Successful!";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
